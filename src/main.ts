@@ -1,9 +1,11 @@
 /* === Imports === */
 import { initializeApp } from "firebase/app"
-import { getAuth,
-         createUserWithEmailAndPassword,
-         signInWithEmailAndPassword,
-         signOut } from "firebase/auth"
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut
+} from "firebase/auth"
 
 /* === Firebase Setup === */
 /* IMPORTANT: Replace this with your own firebaseConfig when doing challenges */
@@ -28,8 +30,8 @@ const viewLoggedIn = document.getElementById("logged-in-view")
 
 const signInWithGoogleButtonEl = document.getElementById("sign-in-with-google-btn")
 
-const emailInputEl = document.getElementById("email-input")
-const passwordInputEl = document.getElementById("password-input")
+const emailInputEl = document.getElementById("email-input") as HTMLInputElement | null
+const passwordInputEl = document.getElementById("password-input") as HTMLInputElement | null
 
 const signInButtonEl = document.getElementById("sign-in-btn")
 const createAccountButtonEl = document.getElementById("create-account-btn")
@@ -38,12 +40,12 @@ const signOutButtonEl = document.getElementById("sign-out-btn")
 
 /* == UI - Event Listeners == */
 
-signInWithGoogleButtonEl.addEventListener("click", authSignInWithGoogle)
+signInWithGoogleButtonEl?.addEventListener("click", authSignInWithGoogle)
 
-signInButtonEl.addEventListener("click", authSignInWithEmail)
-createAccountButtonEl.addEventListener("click", authCreateAccountWithEmail)
+signInButtonEl?.addEventListener("click", authSignInWithEmail)
+createAccountButtonEl?.addEventListener("click", authCreateAccountWithEmail)
 
-signOutButtonEl.addEventListener("click", authSignOut)
+signOutButtonEl?.addEventListener("click", authSignOut)
 
 /* === Main Code === */
 
@@ -54,71 +56,80 @@ showLoggedOutView()
 /* = Functions - Firebase - Authentication = */
 
 function authSignInWithGoogle() {
-    console.log("Sign in with Google") 
+  console.log("Sign in with Google")
 }
 
 function authSignInWithEmail() {
-    const email = emailInputEl.value
-    const password = passwordInputEl.value
-    
-    signInWithEmailAndPassword(auth, email, password)
-        .then((userCredential) => {
-            clearAuthFields()
-            showLoggedInView()
-        })
-        .catch((error) => {
-            console.error(error.message)
-        })
+  if (!emailInputEl || !passwordInputEl) return
+
+  const email = emailInputEl.value
+  const password = passwordInputEl.value
+
+  signInWithEmailAndPassword(auth, email, password)
+    .then(() => {
+      clearAuthFields()
+      showLoggedInView()
+    })
+    .catch((error) => {
+      console.error(error.message)
+    })
 }
 
 function authCreateAccountWithEmail() {
-    const email = emailInputEl.value
-    const password = passwordInputEl.value
+  if (!emailInputEl || !passwordInputEl) return
 
-    createUserWithEmailAndPassword(auth, email, password)
-        .then((userCredential) => {
-            clearAuthFields()
-            showLoggedInView()
-        })
-        .catch((error) => {
-            console.error(error.message) 
-        })
+  const email = emailInputEl.value
+  const password = passwordInputEl.value
+
+  createUserWithEmailAndPassword(auth, email, password)
+    .then(() => {
+      clearAuthFields()
+      showLoggedInView()
+    })
+    .catch((error) => {
+      console.error(error.message)
+    })
 }
 
 function authSignOut() {
-    signOut(auth)
-        .then(() => {
-            showLoggedOutView()
-        }).catch((error) => {
-            console.error(error.message)
-        })
+  signOut(auth)
+    .then(() => {
+      console.log("Successfully logged out!")
+      showLoggedOutView()
+    })
+    .catch((error) => {
+      console.error("Logout error:", error.message)
+    })
 }
 
 /* == Functions - UI Functions == */
 
 function showLoggedOutView() {
-    hideElement(viewLoggedIn)
-    showView(viewLoggedOut)
+  hideView(viewLoggedIn)
+  showView(viewLoggedOut)
 }
 
 function showLoggedInView() {
-    hideElement(viewLoggedOut)
-    showView(viewLoggedIn)
+  hideView(viewLoggedOut)
+  showView(viewLoggedIn)
 }
 
-function showView(view) {
-    view.style.display = "flex"
+function showView(view: HTMLElement | null) {
+  if (!view) return
+  view.style.display = "flex"
 }
 
-function hideView(view) {
-    view.style.display = "none"
+function hideView(view: HTMLElement | null) {
+  if (!view) return
+  view.style.display = "none"
 }
 
-function clearInputField(field) {
-	field.value = ""
+function clearInputField(field: HTMLInputElement | null) {
+  if (!field) return
+  field.value = ""
 }
 
 function clearAuthFields() {
-	clearInputField(emailInputEl)
-	clearInputField(passwordInputEl)
+  clearInputField(emailInputEl)
+  clearInputField(passwordInputEl)
 }
