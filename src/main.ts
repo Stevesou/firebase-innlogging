@@ -8,11 +8,13 @@ import { getAuth,
 /* === Firebase Setup === */
 /* IMPORTANT: Replace this with your own firebaseConfig when doing challenges */
 const firebaseConfig = {
-    apiKey: "AIzaSyBM1JtWaj4B_RyDqfnl9yqULGf3U0L33Sk",
-    authDomain: "moody-8f7be.firebaseapp.com",
-    projectId: "moody-8f7be",
-    storageBucket: "moody-8f7be.appspot.com"
-}
+  apiKey: "AIzaSyD7tRqQSwWwJHpJrHW5901LGyAAaBEylEA",
+  authDomain: "inloging.firebaseapp.com",
+  projectId: "inloging",
+  storageBucket: "inloging.firebasestorage.app",
+  messagingSenderId: "220521873299",
+  appId: "1:220521873299:web:016e90590b4de610e47266"
+};
 
 const app = initializeApp(firebaseConfig)
 const auth = getAuth(app)
